@@ -143,6 +143,7 @@ func NewHtmlRenderer(tree *parse.Tree, options *Options, parseOptions *parse.Opt
 	ret.RendererFuncs[ast.NodeTagOpenMarker] = ret.renderTagOpenMarker
 	ret.RendererFuncs[ast.NodeTagCloseMarker] = ret.renderTagCloseMarker
 	ret.RendererFuncs[ast.NodeHashtag] = ret.renderHashtag
+	ret.RendererFuncs[ast.NodeDate] = ret.renderDate
 	ret.RendererFuncs[ast.NodeLinkRefDefBlock] = ret.renderLinkRefDefBlock
 	ret.RendererFuncs[ast.NodeLinkRefDef] = ret.renderLinkRefDef
 	ret.RendererFuncs[ast.NodeSuperBlock] = ret.renderSuperBlock
@@ -570,6 +571,15 @@ func (r *HtmlRenderer) renderTagCloseMarker(node *ast.Node, entering bool) ast.W
 func (r *HtmlRenderer) renderHashtag(node *ast.Node, entering bool) ast.WalkStatus {
 	if entering {
 		r.Tag("span", [][]string{{"class", "hashtag"}}, false)
+		r.Write(node.Tokens)
+		r.Tag("/span", nil, false)
+	}
+	return ast.WalkSkipChildren
+}
+
+func (r *HtmlRenderer) renderDate(node *ast.Node, entering bool) ast.WalkStatus {
+	if entering {
+		r.Tag("span", [][]string{{"class", "date"}}, false)
 		r.Write(node.Tokens)
 		r.Tag("/span", nil, false)
 	}

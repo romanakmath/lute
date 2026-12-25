@@ -129,6 +129,7 @@ func NewVditorRenderer(tree *parse.Tree, options *Options, parseOptions *parse.O
 	ret.RendererFuncs[ast.NodeSubCloseMarker] = ret.renderSubCloseMarker
 	ret.RendererFuncs[ast.NodeKramdownBlockIAL] = ret.renderKramdownBlockIAL
 	ret.RendererFuncs[ast.NodeHashtag] = ret.renderHashtag
+	ret.RendererFuncs[ast.NodeDate] = ret.renderDate
 	ret.RendererFuncs[ast.NodeLinkRefDefBlock] = ret.renderLinkRefDefBlock
 	ret.RendererFuncs[ast.NodeLinkRefDef] = ret.renderLinkRefDef
 	return ret
@@ -163,6 +164,15 @@ func (r *VditorRenderer) renderKramdownBlockIAL(node *ast.Node, entering bool) a
 func (r *VditorRenderer) renderHashtag(node *ast.Node, entering bool) ast.WalkStatus {
 	if entering {
 		r.Tag("span", [][]string{{"class", "vditor-wysiwyg__hashtag"}, {"data-type", "hashtag"}}, false)
+		r.Write(bytes.ReplaceAll(node.Tokens, []byte(editor.Zwsp), nil))
+		r.Tag("/span", nil, false)
+	}
+	return ast.WalkSkipChildren
+}
+
+func (r *VditorRenderer) renderDate(node *ast.Node, entering bool) ast.WalkStatus {
+	if entering {
+		r.Tag("span", [][]string{{"class", "vditor-wysiwyg__date"}, {"data-type", "date"}}, false)
 		r.Write(bytes.ReplaceAll(node.Tokens, []byte(editor.Zwsp), nil))
 		r.Tag("/span", nil, false)
 	}

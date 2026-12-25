@@ -404,6 +404,8 @@ type Options struct {
 	Tag bool
 	// Hashtag 设置是否开启 #hashtag 开放式标签支持。
 	Hashtag bool
+	// Date enables highlighting of DD-MM-YYYY date tokens.
+	Date bool
 	// ImgPathAllowSpace 设置是否支持图片路径带空格。
 	ImgPathAllowSpace bool
 	// SuperBlock 设置是否支持超级块。 https://github.com/88250/lute/issues/111

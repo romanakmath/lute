@@ -126,6 +126,7 @@ func NewVditorIRRenderer(tree *parse.Tree, options *Options, parseOptions *parse
 	ret.RendererFuncs[ast.NodeMark2CloseMarker] = ret.renderMark2CloseMarker
 	ret.RendererFuncs[ast.NodeKramdownBlockIAL] = ret.renderKramdownBlockIAL
 	ret.RendererFuncs[ast.NodeHashtag] = ret.renderHashtag
+	ret.RendererFuncs[ast.NodeDate] = ret.renderDate
 	ret.RendererFuncs[ast.NodeLinkRefDefBlock] = ret.renderLinkRefDefBlock
 	ret.RendererFuncs[ast.NodeLinkRefDef] = ret.renderLinkRefDef
 	return ret
@@ -160,6 +161,15 @@ func (r *VditorIRRenderer) renderKramdownBlockIAL(node *ast.Node, entering bool)
 func (r *VditorIRRenderer) renderHashtag(node *ast.Node, entering bool) ast.WalkStatus {
 	if entering {
 		r.Tag("span", [][]string{{"class", "vditor-ir__hashtag"}, {"data-type", "hashtag"}}, false)
+		r.Write(bytes.ReplaceAll(node.Tokens, []byte(editor.Zwsp), nil))
+		r.Tag("/span", nil, false)
+	}
+	return ast.WalkSkipChildren
+}
+
+func (r *VditorIRRenderer) renderDate(node *ast.Node, entering bool) ast.WalkStatus {
+	if entering {
+		r.Tag("span", [][]string{{"class", "vditor-ir__date"}, {"data-type", "date"}}, false)
 		r.Write(bytes.ReplaceAll(node.Tokens, []byte(editor.Zwsp), nil))
 		r.Tag("/span", nil, false)
 	}
@@ -1608,7 +1618,7 @@ func (r *VditorIRRenderer) Text(node *ast.Node) (ret string) {
 	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
 		if entering {
 			switch n.Type {
-			case ast.NodeText, ast.NodeHashtag, ast.NodeLinkText, ast.NodeLinkDest, ast.NodeLinkTitle, ast.NodeCodeBlockCode, ast.NodeCodeSpanContent, ast.NodeInlineMathContent, ast.NodeMathBlockContent, ast.NodeYamlFrontMatterContent, ast.NodeHTMLBlock, ast.NodeInlineHTML, ast.NodeEmojiAlias:
+			case ast.NodeText, ast.NodeHashtag, ast.NodeDate, ast.NodeLinkText, ast.NodeLinkDest, ast.NodeLinkTitle, ast.NodeCodeBlockCode, ast.NodeCodeSpanContent, ast.NodeInlineMathContent, ast.NodeMathBlockContent, ast.NodeYamlFrontMatterContent, ast.NodeHTMLBlock, ast.NodeInlineHTML, ast.NodeEmojiAlias:
 				ret += string(n.Tokens)
 			case ast.NodeCodeBlockFenceInfoMarker:
 				ret += string(n.CodeBlockInfo)

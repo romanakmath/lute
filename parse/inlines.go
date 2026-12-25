@@ -107,6 +107,10 @@ func (t *Tree) walkParseInline(node *ast.Node) {
 		if t.Context.ParseOption.Hashtag {
 			t.hashtag(node)
 		}
+
+		if t.Context.ParseOption.Date {
+			t.date(node)
+		}
 		return
 	} else if ast.NodeCodeBlock == typ {
 		if node.IsFencedCodeBlock {

@@ -770,7 +770,7 @@ func headingText(n *ast.Node) (ret string) {
 func (r *BaseRenderer) setextHeadingLen(node *ast.Node) (ret int) {
 	buf := &bytes.Buffer{}
 	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-		if (ast.NodeText == n.Type || ast.NodeHashtag == n.Type || ast.NodeLinkText == n.Type || ast.NodeSoftBreak == n.Type) && entering {
+		if (ast.NodeText == n.Type || ast.NodeHashtag == n.Type || ast.NodeDate == n.Type || ast.NodeLinkText == n.Type || ast.NodeSoftBreak == n.Type) && entering {
 			buf.Write(n.Tokens)
 		}
 		return ast.WalkContinue
@@ -922,7 +922,7 @@ func (r *BaseRenderer) Text(node *ast.Node) (ret string) {
 	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
 		if entering {
 			switch n.Type {
-			case ast.NodeText, ast.NodeHashtag, ast.NodeLinkText, ast.NodeLinkDest, ast.NodeLinkSpace, ast.NodeLinkTitle, ast.NodeCodeBlockCode,
+			case ast.NodeText, ast.NodeHashtag, ast.NodeDate, ast.NodeLinkText, ast.NodeLinkDest, ast.NodeLinkSpace, ast.NodeLinkTitle, ast.NodeCodeBlockCode,
 				ast.NodeCodeSpanContent, ast.NodeInlineMathContent, ast.NodeMathBlockContent, ast.NodeYamlFrontMatterContent,
 				ast.NodeHTMLBlock, ast.NodeInlineHTML, ast.NodeEmojiAlias, ast.NodeFileAnnotationRefText, ast.NodeFileAnnotationRefSpace,
 				ast.NodeBlockRefText, ast.NodeBlockRefDynamicText, ast.NodeBlockRefSpace,
@@ -949,7 +949,7 @@ func (r *BaseRenderer) ParagraphContainImgOnly(paragraph *ast.Node) (ret bool) {
 			return ast.WalkContinue
 		}
 
-		if ast.NodeText == n.Type || ast.NodeHashtag == n.Type {
+		if ast.NodeText == n.Type || ast.NodeHashtag == n.Type || ast.NodeDate == n.Type {
 			if !util.IsEmptyStr(string(n.Tokens)) {
 				ret = false
 				return ast.WalkStop

@@ -577,6 +577,10 @@ func (lute *Lute) SetHashtag(b bool) {
 	lute.ParseOptions.Hashtag = b
 }
 
+func (lute *Lute) SetDate(b bool) {
+	lute.ParseOptions.Date = b
+}
+
 func (lute *Lute) SetImgPathAllowSpace(b bool) {
 	lute.ParseOptions.ImgPathAllowSpace = b
 }
