@@ -103,6 +103,10 @@ func (t *Tree) walkParseInline(node *ast.Node) {
 		if t.Context.ParseOption.Emoji {
 			t.emoji(node)
 		}
+
+		if t.Context.ParseOption.Hashtag {
+			t.hashtag(node)
+		}
 		return
 	} else if ast.NodeCodeBlock == typ {
 		if node.IsFencedCodeBlock {

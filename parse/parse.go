@@ -402,6 +402,8 @@ type Options struct {
 	KramdownSpanIAL bool
 	// Tag 设置是否开启 #标签# 支持。
 	Tag bool
+	// Hashtag 设置是否开启 #hashtag 开放式标签支持。
+	Hashtag bool
 	// ImgPathAllowSpace 设置是否支持图片路径带空格。
 	ImgPathAllowSpace bool
 	// SuperBlock 设置是否支持超级块。 https://github.com/88250/lute/issues/111

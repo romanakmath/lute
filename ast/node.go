@@ -610,7 +610,7 @@ func (n *Node) Text() (ret string) {
 			return WalkContinue
 		}
 		switch n.Type {
-		case NodeText, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef:
+		case NodeText, NodeHashtag, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef:
 			buf.Write(n.Tokens)
 		case NodeTextMark:
 			buf.WriteString(n.TextMarkTextContent)
@@ -628,7 +628,7 @@ func (n *Node) TextLen() (ret int) {
 			return WalkContinue
 		}
 		switch n.Type {
-		case NodeText, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef:
+		case NodeText, NodeHashtag, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef:
 			buf = append(buf, n.Tokens...)
 		case NodeTextMark:
 			buf = append(buf, n.TextMarkTextContent...)
@@ -651,7 +651,7 @@ func (n *Node) Content() (ret string) {
 		}
 
 		switch n.Type {
-		case NodeText, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef,
+		case NodeText, NodeHashtag, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef,
 			NodeCodeSpanContent, NodeCodeBlockCode, NodeInlineMathContent, NodeMathBlockContent,
 			NodeHTMLEntity, NodeEmojiAlias, NodeEmojiUnicode, NodeBackslashContent, NodeYamlFrontMatterContent,
 			NodeGitConflictContent:
@@ -698,7 +698,7 @@ func (n *Node) Stat() (runeCnt, wordCnt, linkCnt, imgCnt, refCnt int) {
 		}
 
 		switch n.Type {
-		case NodeText, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef,
+		case NodeText, NodeHashtag, NodeLinkText, NodeBlockRefText, NodeBlockRefDynamicText, NodeFileAnnotationRefText, NodeFootnotesRef,
 			NodeCodeSpanContent, NodeCodeBlockCode, NodeInlineMathContent, NodeMathBlockContent,
 			NodeHTMLEntity, NodeEmojiAlias, NodeEmojiUnicode, NodeBackslashContent, NodeYamlFrontMatterContent,
 			NodeGitConflictContent:
@@ -1180,6 +1180,7 @@ const (
 	NodeTag            NodeType = 460 // 标签
 	NodeTagOpenMarker  NodeType = 461 // 开始标签标记符 #
 	NodeTagCloseMarker NodeType = 462 // 结束标签标记符 #
+	NodeHashtag        NodeType = 463 // #hashtag 开放式标签
 
 	// 内容块查询嵌入（Block Query Embed）语法 https://github.com/88250/lute/issues/96
 

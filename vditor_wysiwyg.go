@@ -1705,6 +1705,13 @@ func (lute *Lute) genASTByVditorDOM(n *html.Node, tree *parse.Tree) {
 			break
 		}
 
+		if "hashtag" == dataType {
+			node.Type = ast.NodeText
+			node.Tokens = []byte(util.DomText(n))
+			tree.Context.Tip.AppendChild(node)
+			return
+		}
+
 		if "link-ref" == dataType {
 			node.Type = ast.NodeText
 			content := "[" + n.FirstChild.Data + "][" + util.DomAttrValue(n, "data-link-label") + "]"
